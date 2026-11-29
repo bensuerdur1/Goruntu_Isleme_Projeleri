@@ -1,0 +1,15 @@
+{
+  "configurations": [
+    {
+      "name": "Mac",
+      "includePath": [
+        "${workspaceFolder}/**",
+        "/opt/homebrew/include/opencv5",
+        "/opt/homebrew/include/opencv"
+      ],
+      "compilerPath": "/usr/bin/clang++",
+      "cppStandard": "c++17"
+    }
+  ],
+  "version": 4
+}
