@@ -1,0 +1,6 @@
+Proje_14.1/raw_dataset/
+Proje_14.1/split_data/
+Proje_14.2/features/*.bin
+**/main
+.DS_Store
+**/.DS_Store

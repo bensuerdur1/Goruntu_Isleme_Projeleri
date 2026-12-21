@@ -1,0 +1,54 @@
+
+=====================================================================================================
+HAFTA 14 - GOREV 4: cv::ml::SVM (LINEAR / RBF - trainAuto) VE cv::ml::RTrees SONUCLARI
+=====================================================================================================
+Veri Boyutlari -> X_train: 344 x 2116 (CV_32F) | X_test: 147 x 2116 (CV_32F) | Sinif Sayisi: 5
+-----------------------------------------------------------------------------------------------------
+Model                 | Dogruluk (Dogru/N) | Egitim (ms) | Test (ms) | Boyut (KB) | Model Dosyasi
+-----------------------------------------------------------------------------------------------------
+cv::ml::SVM (LINEAR)  |  95.92% (141/147) |       449.5 |      0.22 |     7748.6 | models/svm_linear.yml
+cv::ml::SVM (RBF)     |  95.24% (140/147) |      4195.8 |      6.09 |     8148.3 | models/svm_rbf.yml
+cv::ml::RTrees        |  93.88% (138/147) |     25527.2 |      3.19 |     2052.6 | models/rtrees.yml
+-----------------------------------------------------------------------------------------------------
+Dosyadan Yuklenen Hiperparametreler:
+  cv::ml::SVM (LINEAR)  -> C=62.5000 | SV(sikistirilmis)=10
+  cv::ml::SVM (RBF)     -> C=12.5000 | gamma=0.3277 | SV=238
+  cv::ml::RTrees        -> Agac=200 | maxDepth=15 | minSample=4
+-----------------------------------------------------------------------------------------------------
+RTrees Oznitelik Grubu Onemliligi -> Color Hist (96): 4.53% | LBP (256): 12.09% | HoG (1764): 83.38%
+-----------------------------------------------------------------------------------------------------
+Karisiklik Matrisi - cv::ml::SVM (LINEAR) (Dosyadan Yuklendi)
+Gercek\Tahmin | airplanes | Motorbike |     watch |    bonsai | butterfly | Dogruluk
+------------------------------------------------------------------------------------
+airplanes     |        29 |         0 |         0 |         1 |         0 |   96.7%
+Motorbikes    |         0 |        30 |         0 |         0 |         0 |  100.0%
+watch         |         0 |         0 |        30 |         0 |         0 |  100.0%
+bonsai        |         1 |         0 |         2 |        27 |         0 |   90.0%
+butterfly     |         0 |         0 |         1 |         1 |        25 |   92.6%
+
+Karisiklik Matrisi - cv::ml::SVM (RBF) (Dosyadan Yuklendi)
+Gercek\Tahmin | airplanes | Motorbike |     watch |    bonsai | butterfly | Dogruluk
+------------------------------------------------------------------------------------
+airplanes     |        29 |         0 |         0 |         1 |         0 |   96.7%
+Motorbikes    |         0 |        30 |         0 |         0 |         0 |  100.0%
+watch         |         0 |         0 |        30 |         0 |         0 |  100.0%
+bonsai        |         0 |         0 |         3 |        27 |         0 |   90.0%
+butterfly     |         0 |         0 |         2 |         1 |        24 |   88.9%
+
+Karisiklik Matrisi - cv::ml::RTrees (Dosyadan Yuklendi)
+Gercek\Tahmin | airplanes | Motorbike |     watch |    bonsai | butterfly | Dogruluk
+------------------------------------------------------------------------------------
+airplanes     |        29 |         0 |         0 |         1 |         0 |   96.7%
+Motorbikes    |         0 |        29 |         0 |         1 |         0 |   96.7%
+watch         |         2 |         0 |        28 |         0 |         0 |   93.3%
+bonsai        |         0 |         0 |         0 |        28 |         2 |   93.3%
+butterfly     |         1 |         1 |         0 |         1 |        24 |   88.9%
+
+=====================================================================================================
+Kaydedilen dosyalar:
+  Modeller : models/svm_linear.yml, models/svm_rbf.yml, models/rtrees.yml
+  Rapor    : results/model_karsilastirma_raporu.txt
+  CSV      : results/tahminler_svm_rtrees.csv
+  Grafik   : output_images/1_svm_rtrees_karsilastirma.jpg
+  Matris   : output_images/2_confusion_matrices_svm_rtrees.jpg
+=====================================================================================================

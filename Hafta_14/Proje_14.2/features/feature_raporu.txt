@@ -1,0 +1,26 @@
+=================================================================================
+HAFTA 14 - GOREV 2: ROI (128x128) -> RENK HIST + LBP + HoG OZNITELIK MATRISLERI
+=================================================================================
+Alt Oznitelik Yerlesimi : [0..95] Renk Hist (96) | [96..351] LBP (256) | [352..2115] HoG (1764)
+Toplam Vektor Boyutu    : 2116
+---------------------------------------------------------------------------------
+X_train :  344 x 2116 | tip = CV_32F | non-finite = 0
+y_train :  344 x    1 | tip = CV_32S
+X_test  :  147 x 2116 | tip = CV_32F | non-finite = 0
+y_test  :  147 x    1 | tip = CV_32S
+---------------------------------------------------------------------------------
+Ornek Norm Kontrolu     : Color=1.0000 | LBP=1.0000 | HoG=1.0000 | Birlesik=1.0000
+Veri Sizintisi (n)      : 0 ortak dosya
+---------------------------------------------------------------------------------
+Label ID | Sinif        | Train Sayisi | Test Sayisi
+       0 | airplanes    |           70 |          30
+       1 | Motorbikes   |           70 |          30
+       2 | watch        |           70 |          30
+       3 | bonsai       |           70 |          30
+       4 | butterfly    |           64 |          27
+---------------------------------------------------------------------------------
+X_train[0] ilk degerler -> Color: 0.0639 0.0603 0.0492 0.0490 | LBP: 0.0595 0.0207 0.0054 0.0077 | HoG: 0.0293 0.0090 0.0013 0.0009 
+Kaydedilen dosyalar     : features/X_train.bin, y_train.bin, X_test.bin, y_test.bin
+                          features/label_map.csv, features/feature_raporu.txt
+Gorsel dogrulama        : output_images/1_oznitelik_cikarimi_ornek.jpg
+=================================================================================

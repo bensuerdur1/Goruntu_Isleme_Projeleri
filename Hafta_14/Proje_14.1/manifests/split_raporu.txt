@@ -1,0 +1,19 @@
+=============================================================================================
+HAFTA 14 - GOREV 1: CALTECH-101 STRATIFIED TRAIN / TEST SPLIT (SEED = 42)
+=============================================================================================
+Sinif        | Mevcut | Secilen (<=100) | Egitim (%70) | Test (%30) | Egitim Orani | Bozuk Atlanan
+---------------------------------------------------------------------------------------------
+airplanes    |    800 |             100 |           70 |         30 |       70.00% |             0
+Motorbikes   |    798 |             100 |           70 |         30 |       70.00% |             0
+watch        |    239 |             100 |           70 |         30 |       70.00% |             0
+bonsai       |    128 |             100 |           70 |         30 |       70.00% |             0
+butterfly    |     91 |              91 |           64 |         27 |       70.33% |             0
+---------------------------------------------------------------------------------------------
+TOPLAM       |   2056 |             491 |          344 |        147 |       70.06% |             0
+=============================================================================================
+Veri Sizintisi Kontrolu (train n test kesisimi): 0 ortak dosya
+Olusturulan klasorler  : split_data/train/ ve split_data/test/
+Manifest dosyalari     : manifests/train_manifest.csv, manifests/test_manifest.csv
+Rapor dosyasi          : manifests/split_raporu.txt
+Gorsel dogrulama       : output_images/1_train_test_ornekleri.jpg
+=============================================================================================

@@ -1,0 +1,98 @@
+=====================================================================================================
+HAFTA 14 - GOREV 3: OZEL k-NN (HAFTA 13 OLCUTLERI) vs cv::ml::KNearest (k = 1, 3, 5)
+=====================================================================================================
+Veri Boyutlari -> X_train: 344 x 2116 (CV_32F) | X_test: 147 x 2116 (CV_32F) | Sinif Sayisi: 5
+-----------------------------------------------------------------------------------------------------
+  k | Custom(Oklid) | Custom(Kosinus) | OpenCV KNearest | Uyum(Euc-OCV) | Uyum(Euc-Cos) | Maks Uz.Fark
+-----------------------------------------------------------------------------------------------------
+  1 | 83.67% (123) |   83.67% (123) |   83.67% (123) | 100.00% (147) | 100.00% (147) | 3.18e-07
+  3 | 78.91% (116) |   78.91% (116) |   76.87% (113) | 94.56% (139) | 100.00% (147) | 4.35e-07
+  5 | 79.59% (117) |   79.59% (117) |   75.51% (111) | 94.56% (139) | 100.00% (147) | 4.35e-07
+-----------------------------------------------------------------------------------------------------
+Sure Karsilastirmasi (Test Kumesi Tahmin Suresi):
+  k=1 -> Custom(Oklid):   92.98 ms | Custom(Kosinus):   91.60 ms | cv::ml::KNearest:    7.96 ms
+  k=3 -> Custom(Oklid):  126.12 ms | Custom(Kosinus):  111.85 ms | cv::ml::KNearest:    6.83 ms
+  k=5 -> Custom(Oklid):  104.59 ms | Custom(Kosinus):  104.14 ms | cv::ml::KNearest:    6.18 ms
+-----------------------------------------------------------------------------------------------------
+Custom(Oklid) vs cv::ml::KNearest Farkli Tahmin Detaylari:
+  k=1 -> Tum test orneklerinde birebir ayni tahmin uretildi (0 fark).
+  k=3 -> 8 farkli ornek (ilk en fazla 10 tanesi):
+    Test[ 74] Gercek=watch      | Custom=Motorbikes | OpenCV=airplanes 
+    Test[ 84] Gercek=watch      | Custom=butterfly  | OpenCV=watch     
+    Test[107] Gercek=bonsai     | Custom=watch      | OpenCV=airplanes 
+    Test[113] Gercek=bonsai     | Custom=bonsai     | OpenCV=airplanes 
+    Test[117] Gercek=bonsai     | Custom=bonsai     | OpenCV=Motorbikes
+    Test[136] Gercek=butterfly  | Custom=watch      | OpenCV=Motorbikes
+    Test[140] Gercek=butterfly  | Custom=butterfly  | OpenCV=airplanes 
+    Test[146] Gercek=butterfly  | Custom=butterfly  | OpenCV=airplanes 
+  k=5 -> 8 farkli ornek (ilk en fazla 10 tanesi):
+    Test[ 59] Gercek=Motorbikes | Custom=Motorbikes | OpenCV=airplanes 
+    Test[103] Gercek=bonsai     | Custom=bonsai     | OpenCV=watch     
+    Test[107] Gercek=bonsai     | Custom=watch      | OpenCV=airplanes 
+    Test[110] Gercek=bonsai     | Custom=bonsai     | OpenCV=watch     
+    Test[113] Gercek=bonsai     | Custom=bonsai     | OpenCV=watch     
+    Test[119] Gercek=bonsai     | Custom=bonsai     | OpenCV=watch     
+    Test[136] Gercek=butterfly  | Custom=bonsai     | OpenCV=Motorbikes
+    Test[140] Gercek=butterfly  | Custom=butterfly  | OpenCV=airplanes 
+-----------------------------------------------------------------------------------------------------
+[k = 1] Karisiklik Matrisi - Custom k-NN (Oklid)
+Gercek\Tahmin | airplanes | Motorbike |     watch |    bonsai | butterfly | Dogruluk
+------------------------------------------------------------------------------------
+airplanes     |        28 |         0 |         1 |         1 |         0 |   93.3%
+Motorbikes    |         0 |        30 |         0 |         0 |         0 |  100.0%
+watch         |         2 |         2 |        21 |         3 |         2 |   70.0%
+bonsai        |         0 |         2 |         2 |        26 |         0 |   86.7%
+butterfly     |         0 |         2 |         3 |         4 |        18 |   66.7%
+
+[k = 1] Karisiklik Matrisi - cv::ml::KNearest
+Gercek\Tahmin | airplanes | Motorbike |     watch |    bonsai | butterfly | Dogruluk
+------------------------------------------------------------------------------------
+airplanes     |        28 |         0 |         1 |         1 |         0 |   93.3%
+Motorbikes    |         0 |        30 |         0 |         0 |         0 |  100.0%
+watch         |         2 |         2 |        21 |         3 |         2 |   70.0%
+bonsai        |         0 |         2 |         2 |        26 |         0 |   86.7%
+butterfly     |         0 |         2 |         3 |         4 |        18 |   66.7%
+
+[k = 3] Karisiklik Matrisi - Custom k-NN (Oklid)
+Gercek\Tahmin | airplanes | Motorbike |     watch |    bonsai | butterfly | Dogruluk
+------------------------------------------------------------------------------------
+airplanes     |        27 |         0 |         1 |         2 |         0 |   90.0%
+Motorbikes    |         1 |        28 |         0 |         1 |         0 |   93.3%
+watch         |         1 |         1 |        22 |         5 |         1 |   73.3%
+bonsai        |         0 |         1 |         1 |        27 |         1 |   90.0%
+butterfly     |         0 |         4 |         6 |         5 |        12 |   44.4%
+
+[k = 3] Karisiklik Matrisi - cv::ml::KNearest
+Gercek\Tahmin | airplanes | Motorbike |     watch |    bonsai | butterfly | Dogruluk
+------------------------------------------------------------------------------------
+airplanes     |        27 |         0 |         1 |         2 |         0 |   90.0%
+Motorbikes    |         1 |        28 |         0 |         1 |         0 |   93.3%
+watch         |         2 |         0 |        23 |         5 |         0 |   76.7%
+bonsai        |         2 |         2 |         0 |        25 |         1 |   83.3%
+butterfly     |         2 |         5 |         5 |         5 |        10 |   37.0%
+
+[k = 5] Karisiklik Matrisi - Custom k-NN (Oklid)
+Gercek\Tahmin | airplanes | Motorbike |     watch |    bonsai | butterfly | Dogruluk
+------------------------------------------------------------------------------------
+airplanes     |        29 |         0 |         0 |         1 |         0 |   96.7%
+Motorbikes    |         0 |        29 |         0 |         1 |         0 |   96.7%
+watch         |         1 |         1 |        20 |         7 |         1 |   66.7%
+bonsai        |         0 |         1 |         1 |        27 |         1 |   90.0%
+butterfly     |         0 |         3 |         4 |         8 |        12 |   44.4%
+
+[k = 5] Karisiklik Matrisi - cv::ml::KNearest
+Gercek\Tahmin | airplanes | Motorbike |     watch |    bonsai | butterfly | Dogruluk
+------------------------------------------------------------------------------------
+airplanes     |        29 |         0 |         0 |         1 |         0 |   96.7%
+Motorbikes    |         1 |        28 |         0 |         1 |         0 |   93.3%
+watch         |         1 |         1 |        20 |         7 |         1 |   66.7%
+bonsai        |         1 |         1 |         4 |        23 |         1 |   76.7%
+butterfly     |         1 |         4 |         4 |         7 |        11 |   40.7%
+
+=====================================================================================================
+Kaydedilen dosyalar:
+  Rapor  : results/karsilastirma_raporu.txt
+  CSV    : results/tahminler_k1_k3_k5.csv
+  Grafik : output_images/1_knn_karsilastirma_grafigi.jpg
+  Matris : output_images/2_confusion_matrix_k_en_iyi.jpg
+=====================================================================================================

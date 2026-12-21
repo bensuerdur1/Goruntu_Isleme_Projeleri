@@ -1,0 +1,121 @@
+====================================================================================
+HAFTA 14 - GOREV 5.1: TUM MODELLERIN TEST DOGRULUGU VE KARISIKLIK MATRISLERI
+====================================================================================
+Test ornek sayisi: 147 | Sinif sayisi: 5
+------------------------------------------------------------------------------------
+Model                     | Dogru / Toplam | Dogruluk
+------------------------------------------------------------------------------------
+Custom k-NN (k=1)         |    123 / 147   |  83.67%
+Custom k-NN (k=3)         |    116 / 147   |  78.91%
+Custom k-NN (k=5)         |    117 / 147   |  79.59%
+cv::ml::KNearest (k=1)    |    123 / 147   |  83.67%
+cv::ml::KNearest (k=3)    |    113 / 147   |  76.87%
+cv::ml::KNearest (k=5)    |    111 / 147   |  75.51%
+cv::ml::SVM (LINEAR)      |    141 / 147   |  95.92%  <-- EN IYI MODEL
+cv::ml::SVM (RBF)         |    140 / 147   |  95.24%
+cv::ml::RTrees            |    138 / 147   |  93.88%
+------------------------------------------------------------------------------------
+[Custom k-NN (k=1)] Karisiklik Matrisi (83.67%)
+Gercek\Tahmin | airplanes | Motorbike |     watch |    bonsai | butterfly | Dogruluk
+------------------------------------------------------------------------------------
+airplanes     |        28 |         0 |         1 |         1 |         0 |   93.3%
+Motorbikes    |         0 |        30 |         0 |         0 |         0 |  100.0%
+watch         |         2 |         2 |        21 |         3 |         2 |   70.0%
+bonsai        |         0 |         2 |         2 |        26 |         0 |   86.7%
+butterfly     |         0 |         2 |         3 |         4 |        18 |   66.7%
+
+[Custom k-NN (k=3)] Karisiklik Matrisi (78.91%)
+Gercek\Tahmin | airplanes | Motorbike |     watch |    bonsai | butterfly | Dogruluk
+------------------------------------------------------------------------------------
+airplanes     |        27 |         0 |         1 |         2 |         0 |   90.0%
+Motorbikes    |         1 |        28 |         0 |         1 |         0 |   93.3%
+watch         |         1 |         1 |        22 |         5 |         1 |   73.3%
+bonsai        |         0 |         1 |         1 |        27 |         1 |   90.0%
+butterfly     |         0 |         4 |         6 |         5 |        12 |   44.4%
+
+[Custom k-NN (k=5)] Karisiklik Matrisi (79.59%)
+Gercek\Tahmin | airplanes | Motorbike |     watch |    bonsai | butterfly | Dogruluk
+------------------------------------------------------------------------------------
+airplanes     |        29 |         0 |         0 |         1 |         0 |   96.7%
+Motorbikes    |         0 |        29 |         0 |         1 |         0 |   96.7%
+watch         |         1 |         1 |        20 |         7 |         1 |   66.7%
+bonsai        |         0 |         1 |         1 |        27 |         1 |   90.0%
+butterfly     |         0 |         3 |         4 |         8 |        12 |   44.4%
+
+[cv::ml::KNearest (k=1)] Karisiklik Matrisi (83.67%)
+Gercek\Tahmin | airplanes | Motorbike |     watch |    bonsai | butterfly | Dogruluk
+------------------------------------------------------------------------------------
+airplanes     |        28 |         0 |         1 |         1 |         0 |   93.3%
+Motorbikes    |         0 |        30 |         0 |         0 |         0 |  100.0%
+watch         |         2 |         2 |        21 |         3 |         2 |   70.0%
+bonsai        |         0 |         2 |         2 |        26 |         0 |   86.7%
+butterfly     |         0 |         2 |         3 |         4 |        18 |   66.7%
+
+[cv::ml::KNearest (k=3)] Karisiklik Matrisi (76.87%)
+Gercek\Tahmin | airplanes | Motorbike |     watch |    bonsai | butterfly | Dogruluk
+------------------------------------------------------------------------------------
+airplanes     |        27 |         0 |         1 |         2 |         0 |   90.0%
+Motorbikes    |         1 |        28 |         0 |         1 |         0 |   93.3%
+watch         |         2 |         0 |        23 |         5 |         0 |   76.7%
+bonsai        |         2 |         2 |         0 |        25 |         1 |   83.3%
+butterfly     |         2 |         5 |         5 |         5 |        10 |   37.0%
+
+[cv::ml::KNearest (k=5)] Karisiklik Matrisi (75.51%)
+Gercek\Tahmin | airplanes | Motorbike |     watch |    bonsai | butterfly | Dogruluk
+------------------------------------------------------------------------------------
+airplanes     |        29 |         0 |         0 |         1 |         0 |   96.7%
+Motorbikes    |         1 |        28 |         0 |         1 |         0 |   93.3%
+watch         |         1 |         1 |        20 |         7 |         1 |   66.7%
+bonsai        |         1 |         1 |         4 |        23 |         1 |   76.7%
+butterfly     |         1 |         4 |         4 |         7 |        11 |   40.7%
+
+[cv::ml::SVM (LINEAR)] Karisiklik Matrisi (95.92%)
+Gercek\Tahmin | airplanes | Motorbike |     watch |    bonsai | butterfly | Dogruluk
+------------------------------------------------------------------------------------
+airplanes     |        29 |         0 |         0 |         1 |         0 |   96.7%
+Motorbikes    |         0 |        30 |         0 |         0 |         0 |  100.0%
+watch         |         0 |         0 |        30 |         0 |         0 |  100.0%
+bonsai        |         1 |         0 |         2 |        27 |         0 |   90.0%
+butterfly     |         0 |         0 |         1 |         1 |        25 |   92.6%
+
+[cv::ml::SVM (RBF)] Karisiklik Matrisi (95.24%)
+Gercek\Tahmin | airplanes | Motorbike |     watch |    bonsai | butterfly | Dogruluk
+------------------------------------------------------------------------------------
+airplanes     |        29 |         0 |         0 |         1 |         0 |   96.7%
+Motorbikes    |         0 |        30 |         0 |         0 |         0 |  100.0%
+watch         |         0 |         0 |        30 |         0 |         0 |  100.0%
+bonsai        |         0 |         0 |         3 |        27 |         0 |   90.0%
+butterfly     |         0 |         0 |         2 |         1 |        24 |   88.9%
+
+[cv::ml::RTrees] Karisiklik Matrisi (93.88%)
+Gercek\Tahmin | airplanes | Motorbike |     watch |    bonsai | butterfly | Dogruluk
+------------------------------------------------------------------------------------
+airplanes     |        29 |         0 |         0 |         1 |         0 |   96.7%
+Motorbikes    |         0 |        29 |         0 |         1 |         0 |   96.7%
+watch         |         2 |         0 |        28 |         0 |         0 |   93.3%
+bonsai        |         0 |         0 |         0 |        28 |         2 |   93.3%
+butterfly     |         1 |         1 |         0 |         1 |        24 |   88.9%
+
+====================================================================================
+HAFTA 14 - GOREV 5.2: EN IYI MODEL (cv::ml::SVM (LINEAR)) OZNITELIK KARSILASTIRMASI
+====================================================================================
+Oznitelik Kumesi | Boyut | Parametre           | Dogru / Toplam | Dogruluk
+------------------------------------------------------------------------------------
+Yalniz Renk      |    96 | C=0.500             |     73 / 147   |  49.66%
+Yalniz LBP       |   256 | C=312.500           |    113 / 147   |  76.87%
+Yalniz HoG       |  1764 | C=2.500             |    138 / 147   |  93.88%
+Hepsi Birlikte   |  2116 | C=62.500            |    141 / 147   |  95.92%
+------------------------------------------------------------------------------------
+====================================================================================
+HAFTA 14 - GOREV 5.3: YANLIS SINIFLANDIRILAN ORNEKLER (Toplam Hata: 6 / 147)
+====================================================================================
+  #1 | Test[  1] | image_0461.jpg   | Gercek: airplanes  | Tahmin: bonsai     | ../Proje_14.1/split_data/test/airplanes/image_0461.jpg
+  #2 | Test[ 99] | image_0043.jpg   | Gercek: bonsai     | Tahmin: watch      | ../Proje_14.1/split_data/test/bonsai/image_0043.jpg
+  #3 | Test[131] | image_0056.jpg   | Gercek: butterfly  | Tahmin: bonsai     | ../Proje_14.1/split_data/test/butterfly/image_0056.jpg
+  #4 | Test[107] | image_0067.jpg   | Gercek: bonsai     | Tahmin: watch      | ../Proje_14.1/split_data/test/bonsai/image_0067.jpg
+  #5 | Test[119] | image_0022.jpg   | Gercek: bonsai     | Tahmin: airplanes  | ../Proje_14.1/split_data/test/bonsai/image_0022.jpg
+  #6 | Test[132] | image_0019.jpg   | Gercek: butterfly  | Tahmin: watch      | ../Proje_14.1/split_data/test/butterfly/image_0019.jpg
+------------------------------------------------------------------------------------
+Gorsel kolaj kaydedildi : output_images/yanlis_siniflandirilan_ornekler.jpg
+Rapor dosyasi kaydedildi: results/degerlendirme_raporu.txt
+====================================================================================
